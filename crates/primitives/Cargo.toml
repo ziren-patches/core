@@ -106,7 +106,7 @@ diesel = { workspace = true, optional = true }
 sqlx-core = { workspace = true, optional = true }
 
 [target.'cfg(target_os = "zkvm")'.dependencies]
-zkm-zkvm = { git = "https://github.com/ProjectZKM/Ziren" }
+zkm-zkvm = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.0.0" }
 
 [dev-dependencies]
 bcs.workspace = true
