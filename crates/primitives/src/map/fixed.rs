@@ -137,8 +137,9 @@ impl<const N: usize> Hasher for FbHasher<N> {
     #[inline]
     fn write(&mut self, bytes: &[u8]) {
         assert_eq_unchecked!(bytes.len(), N);
-        // Threshold decided by some basic micro-benchmarks with fxhash.
-        if N > 32 {
+        // Threshold decided by some basic micro-benchmarks with fxhash.  The hasher of the zkVM
+        // is keyed for bytes that it gets in one piece.
+        if N > 32 || cfg!(target_os = "zkvm") {
             self.inner.write(bytes);
         } else {
             write_bytes_unrolled(&mut self.inner, bytes);

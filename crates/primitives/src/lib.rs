@@ -7,6 +7,7 @@
 #![cfg_attr(not(feature = "std"), no_std)]
 #![cfg_attr(feature = "nightly", feature(hasher_prefixfree_extras))]
 #![cfg_attr(docsrs, feature(doc_cfg))]
+#![cfg_attr(target_os = "zkvm", feature(asm_experimental_arch))]
 
 #[macro_use]
 extern crate alloc;
